@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#04020c;font-family:Inter,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+.glow{position:absolute;border-radius:50%;filter:blur(120px)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,transparent 40%,rgba(2,1,8,.85) 100%);z-index:30;pointer-events:none}
+#scene{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:2000px;perspective-origin:50% 45%}
+#laptop{position:absolute;left:60px;top:700px;width:960px;transform-style:preserve-3d}
+#lid{width:960px;height:610px;border-radius:20px 20px 6px 6px;background:#0c0a18;padding:14px;border:2px solid #2a2350;box-shadow:0 0 140px rgba(99,70,255,.55),0 0 40px rgba(59,130,246,.4)}
+#screen{position:relative;width:932px;height:582px;overflow:hidden;border-radius:6px;background:#000}
+#frame{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform:scale(.6472);transform-origin:0 0}
+#cur{position:absolute;left:0;top:0;width:1440px;height:900px;transform:scale(.6472);transform-origin:0 0;pointer-events:none}
+#ptr{position:absolute;width:26px;height:26px;margin:-4px 0 0 -4px}
+#rip{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:3px solid #60a5fa;opacity:0}
+#sheen{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 40%);}
+#deck{position:absolute;left:-30px;top:608px;width:1020px;height:330px;transform-origin:50% 0;transform:rotateX(78deg);
+ background:linear-gradient(#14102b,#0a0818);border-radius:0 0 30px 30px;border:2px solid #2a2350;box-shadow:0 0 120px rgba(80,60,255,.55)}
+#keys{position:absolute;left:50px;top:30px;right:50px;height:190px;background:
+ repeating-linear-gradient(90deg,transparent 0 56px,#05030f 56px 62px),repeating-linear-gradient(0deg,transparent 0 40px,#05030f 40px 46px);
+ background-color:#2b2370;border-radius:8px;box-shadow:inset 0 0 40px #7c5cff,0 0 40px rgba(124,92,255,.6)}
+#pad{position:absolute;left:380px;top:245px;width:260px;height:70px;border-radius:10px;border:2px solid #3a2f80;background:#0d0a20}
+.txt{position:absolute;left:0;width:1080px;text-align:center;z-index:20;padding:0 60px}
+#top{top:250px}#sub{top:1390px}
+.ln{opacity:0;display:block;font-weight:900;letter-spacing:-.03em;line-height:1.02;text-shadow:0 6px 40px rgba(80,50,255,.7)}
+.g{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;color:transparent;text-shadow:none}
+.r{color:#ff3b4e}
+.chip{display:inline-block;padding:16px 34px;border-radius:60px;background:rgba(20,14,50,.75);border:2px solid rgba(139,92,246,.6);font-weight:800;font-size:42px;letter-spacing:.04em;box-shadow:0 0 50px rgba(124,58,237,.5)}
+.dot{display:inline-block;width:18px;height:18px;border-radius:50%;background:#ff3b4e;margin-right:14px;box-shadow:0 0 14px #ff3b4e}
+</style></head><body>
+<div id="bg"><div class="glow" id="g1" style="left:-200px;top:200px;width:900px;height:900px;background:#4c1d95"></div>
+<div class="glow" id="g2" style="right:-250px;top:900px;width:900px;height:900px;background:#1d4ed8"></div></div>
+<div id="scene"><div id="laptop"><div id="deck"><div id="keys"></div><div id="pad"></div></div>
+ <div id="lid"><div id="screen"><iframe id="frame" src="/project/index.html"></iframe>
+ <div id="cur"><div id="rip"></div><svg id="ptr" viewBox="0 0 24 24"><path d="M3 2l17 8-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.5"/></svg></div><div id="sheen"></div></div></div></div></div>
+<div class="txt" id="top"></div><div class="txt" id="sub"></div><div id="vig"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-clamp(x),3),sm=x=>{x=clamp(x);return x*x*(3-2*x)};
+const DUR=36;
+// ---------- TEXT CUES (top headline, sub chip) ----------
+const T=[ // [t0,t1,area,lines[html,size]]
+[0.2,3.0,'top',[['<span class="g">ONE PROMPT.</span>',130],['A WHOLE <span class="r">UNIVERSE.</span>',100]]],
+[3.1,7.8,'top',[['MEET <span class="g">NOVA</span>',120],['<span style="font-size:46px;font-weight:600;letter-spacing:0;color:#cfc8ff">Built with AI. Pure HTML + Canvas.</span>',46]]],
+[3.3,7.8,'sub',[['<span class="chip"><span class="dot"></span>0 LIBRARIES · 100% REAL</span>',0]]],
+[8.2,11.4,'top',[['MOVE YOUR MOUSE.',84],['<span class="g">BEND GRAVITY.</span>',100]]],
+[11.8,15.2,'sub',[['<span class="chip">🌀 VORTEX MODE</span>',0]]],
+[15.6,19.2,'sub',[['<span class="chip">💥 BURST MODE</span>',0]]],
+[19.6,23.0,'sub',[['<span class="chip">🧲 MAGNET MODE</span>',0]]],
+[11.8,23.0,'top',[['<span class="g">4 MODES.</span>',110],['LIVE CONTROLS.',90]]],
+[23.4,31.8,'top',[['<span class="g">4,000 PARTICLES.</span>',104],['REAL TIME.',104]]],
+[23.6,31.8,'sub',[['<span class="chip"><span class="dot"></span>SLIDERS CHANGE IT LIVE</span>',0]]],
+[32.2,36.1,'top',[['LOVE THIS?',110],['<span class="g">COMMENT “CODE”</span>',92]]],
+[32.4,36.1,'sub',[['<span class="chip">Follow for more AI coding projects</span>',0]]],
+];
+const els=T.map(c=>{const box=$(c[2]);const d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;top:0;padding:0 60px';
+ c[3].forEach(l=>{const s=document.createElement('span');s.className='ln';s.innerHTML=l[0];if(l[1])s.style.fontSize=l[1]+'px';d.appendChild(s)});box.appendChild(d);return d});
+// cues in the same area that overlap: top 8.2-11.4 and 11.8-23 don't overlap; fine.
+// ---------- CURSOR KEYFRAMES (iframe coords 1440x900) ----------
+const K=[[0,420,420],[1.5,700,300],[3,560,560],[5,450,380],[7,640,480],[8.5,520,300],[9.5,760,560],[10.8,500,420],[11.6,1279,152],
+[12.6,900,500],[13.6,420,300],[14.6,600,600],[15.5,1157,196],[16.3,500,300],[17.2,800,600],[18.2,450,520],[19.5,1279,196],
+[20.4,700,420],[21.4,350,300],[22.4,800,520],[23.4,1180,368],[24.6,1290,368],[25.2,1110,260],[28.2,1332,260],[29.4,1157,152],[30.5,600,450],[32,500,400],[36,700,500]];
+function cur(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=sm((t-a[0])/(b[0]-a[0]));return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}
+// ---------- EVENTS ----------
+const CL=[[11.7,'vortex'],[15.6,'fireworks'],[19.6,'magnet'],[29.5,'galaxy']];
+let fired=new Set();
+function tween(t,t0,t1,a,b){return a+(b-a)*sm((t-t0)/(t1-t0))}
+function render(t,N){
+ // background drift
+ $('g1').style.transform=`translate(${Math.sin(t*.4)*60}px,${Math.cos(t*.3)*60}px)`;$('g2').style.transform=`translate(${Math.cos(t*.35)*70}px,${Math.sin(t*.4)*50}px)`;
+ // camera
+ const push=t<3?sm(t/3)*0.05:(t>=24&&t<32?0.05+sm((t-24)/2)*0.07-sm((t-31)/1)*0.07:0.05*(1-sm((t-3)/2))+0.0);
+ let sc=1+(t<3?0.12-sm(t/3)*0.0:0)+((t>=24&&t<32)?sm((t-24)/2)*0.1-sm((t-31)/1)*0.1:0);
+ const ry=Math.sin(t*.5)*7*(1-sm((t-24)/2)*(t<31?1:0)),rx=14-sm(t/3)*3;
+ const ty=t<3?(1-sm(t/3))*-80:0;
+ $('laptop').style.transform=`translateY(${ty}px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
+ // text cues
+ T.forEach((c,i)=>{const d=els[i];const area=c[2];const inT=t>=c[0]-.01&&t<=c[1]+.35;d.style.display=inT?'block':'none';if(!inT)return;
+  const out=sm((t-c[1])/.3);[...d.children].forEach((s,k)=>{const u=ease((t-c[0]-k*.14)/.45);s.style.opacity=u*(1-out);s.style.transform=`translateY(${(1-u)*40-out*20}px) scale(${.94+.06*u})`;s.style.filter=`blur(${(1-u)*10}px)`});});
+ // cursor
+ const[x,y]=cur(t);$('ptr').style.left=x+'px';$('ptr').style.top=y+'px';
+ const N_=window.frames[0].NOVA;N_.mouse.x=x;N_.mouse.y=y;N_.mouse.on=x<1060;
+ // click ripple
+ let rp=0;CL.forEach(c=>{if(t>=c[0]-.05&&t<c[0]+.4)rp=(t-c[0]+.05)/.45;});
+ $('rip').style.left=x+'px';$('rip').style.top=y+'px';$('rip').style.opacity=rp?1-rp:0;$('rip').style.transform=`scale(${1+rp*2.5})`;
+ CL.forEach(c=>{if(t>=c[0]&&!fired.has(c[1])){fired.add(c[1]);N_.setMode(c[1])}});
+ // slider tweens
+ if(t>=23.6)N_.setParam('hue',Math.round(tween(t,23.8,25,260,200)));
+ if(t>=25.2)N_.setParam('count',Math.round(tween(t,25.4,28.2,1800,4000)));
+ if(t>=29.6)N_.setParam('speed',+tween(t,29.6,31,1,1.8).toFixed(1));
+}
+function frame(f){const t=f/30;render(t,f);const n=window.frames[0].NOVA;n.step();n.step();n.draw()}
+window.ready=()=>!!(window.frames[0]&&window.frames[0].NOVA);
+</script></body></html>

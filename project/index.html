@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOVA — Particle Universe</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="c"></canvas>
+<header><div class="logo"><i></i>NOVA</div><nav><span>Playground</span><span>Presets</span><span>Export</span></nav></header>
+<aside id="panel">
+  <h3>Universe Controls</h3>
+  <div class="modes" id="modes">
+    <button data-m="galaxy" class="on">Galaxy</button><button data-m="vortex">Vortex</button>
+    <button data-m="fireworks">Burst</button><button data-m="magnet">Magnet</button>
+  </div>
+  <label>Particles <b id="v-count">1800</b></label><input type="range" id="count" min="200" max="4000" value="1800">
+  <label>Speed <b id="v-speed">1.0</b></label><input type="range" id="speed" min="0.2" max="3" step="0.1" value="1">
+  <label>Hue <b id="v-hue">260</b></label><input type="range" id="hue" min="0" max="360" value="260">
+  <label>Trail <b id="v-trail">0.12</b></label><input type="range" id="trail" min="0.02" max="0.4" step="0.01" value="0.12">
+  <div class="stat"><span>FPS-safe</span><span id="n">1800 live</span></div>
+</aside>
+<div class="hero"><small>PARTICLE UNIVERSE</small><h1>Move your mouse.<br>Bend gravity.</h1></div>
+<script src="app.js"></script></body></html>
